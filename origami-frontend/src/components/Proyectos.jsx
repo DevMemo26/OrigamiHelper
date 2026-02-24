@@ -18,7 +18,7 @@ export default function Proyectos() {
   // 1. Cargar proyectos
   const cargarProyectos = async () => {
     try {
-      const respuesta = await fetch('import.meta.env.VITE_API_URL/api/proyectos');
+      const respuesta = await fetch(`${import.meta.env.VITE_API_URL}/api/proyectos`);
       const datos = await respuesta.json();
       setProyectos(datos);
 
@@ -50,7 +50,7 @@ export default function Proyectos() {
     if (!nombre) return alert('El proyecto necesita un nombre');
 
     try {
-      const respuesta = await fetch('import.meta.env.VITE_API_URL/api/proyectos', {
+      const respuesta = await fetch(`${import.meta.env.VITE_API_URL}/api/proyectos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, url_imagen: urlImagen, url_tutorial: urlTutorial, piezas: piezasTemporales })
@@ -70,7 +70,7 @@ export default function Proyectos() {
     if (!confirmar) return;
 
     try {
-      const respuesta = await fetch(`import.meta.env.VITE_API_URL/api/proyectos/${id}`, {
+      const respuesta = await fetch(`${import.meta.env.VITE_API_URL}/api/proyectos/${id}`, {
         method: 'DELETE'
       });
 
